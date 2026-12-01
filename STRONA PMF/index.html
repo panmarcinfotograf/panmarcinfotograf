@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pan Marcin Fotograf</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:#d9b46b;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:300;
+}
+
+/* MENU */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.95);
+    border-bottom:1px solid #8d6a28;
+    z-index:1000;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    gap:45px;
+    padding:20px;
+}
+
+nav a{
+    color:#d9b46b;
+    text-decoration:none;
+    letter-spacing:4px;
+    font-size:18px;
+    font-weight:300;
+}
+
+nav a:hover{
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    padding-top:80px;
+}
+
+.logo img{
+    width:550px;
+    max-width:90%;
+    display:block;
+    margin:auto;
+}
+
+/* SEKCJE */
+
+.section{
+    max-width:1400px;
+    margin:auto;
+    padding:100px 20px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:58px;
+    font-weight:300;
+    letter-spacing:4px;
+    margin-bottom:60px;
+}
+
+/* O MNIE */
+
+.about{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    font-size:30px;
+    line-height:1.8;
+}
+
+/* PORTFOLIO */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.category{
+    text-decoration:none;
+}
+
+.category img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+    border:1px solid #8d6a28;
+    transition:0.4s;
+}
+
+.category img:hover{
+    transform:scale(1.03);
+}
+
+.category h3{
+    color:#d9b46b;
+    text-align:center;
+    margin-top:15px;
+    font-size:28px;
+    font-weight:300;
+    letter-spacing:3px;
+}
+
+/* KONTAKT */
+
+.contact{
+    text-align:center;
+    font-size:28px;
+    line-height:2;
+}
+
+.contact a{
+    color:#d9b46b;
+    text-decoration:none;
+}
+
+.contact a:hover{
+    color:white;
+}
+
+/* STOPKA */
+
+footer{
+    text-align:center;
+    padding:40px;
+    border-top:1px solid #333;
+    color:#777;
+    font-size:18px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav ul{
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.logo img{
+    width:320px;
+}
+
+.section-title{
+    font-size:36px;
+}
+
+.about{
+    font-size:22px;
+}
+
+.contact{
+    font-size:20px;
+}
+
+.category img{
+    height:260px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<ul>
+<li><a href="#omnie">O MNIE</a></li>
+<li><a href="#portfolio">PORTFOLIO</a></li>
+<li><a href="#kontakt">KONTAKT</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="logo">
+<img src="logo.png" alt="Pan Marcin Fotograf">
+</div>
+
+</section>
+
+<section class="section" id="omnie">
+
+<h2 class="section-title">O mnie</h2>
+
+<div class="about">
+
+Fotografuję ludzi, miejsca, emocje i historie.
+Każde zdjęcie jest próbą zatrzymania wyjątkowej chwili oraz pokazania świata
+w sposób, który przyciąga uwagę i pozostaje w pamięci.
+
+</div>
+
+</section>
+
+<section class="section" id="portfolio">
+
+<h2 class="section-title">Portfolio</h2>
+
+<div class="categories">
+
+<a href="portrety.html" class="category">
+<img src="portrety.jpg" alt="Portrety">
+<h3>PORTRETY</h3>
+</a>
+
+<a href="miasto.html" class="category">
+<img src="miasto.jpg" alt="Miasto nocą">
+<h3>MIASTO NOCĄ</h3>
+</a>
+
+<a href="architektura.html" class="category">
+<img src="architektura.jpg" alt="Architektura">
+<h3>ARCHITEKTURA</h3>
+</a>
+
+<a href="krajobrazy.html" class="category">
+<img src="krajobrazy.jpg" alt="Krajobrazy">
+<h3>KRAJOBRAZY</h3>
+</a>
+
+</div>
+
+</section>
+
+<section class="section" id="kontakt">
+
+<h2 class="section-title">Kontakt</h2>
+
+<div class="contact">
+
+<p>📞 507 186 816</p>
+
+<p>
+✉️
+<a href="mailto:panmarcinfotograf@gmail.com">
+panmarcinfotograf@gmail.com
+</a>
+</p>
+
+<p>
+📸
+<a href="https://instagram.com/pan.marcin.fotograf" target="_blank">
+@pan.marcin.fotograf
+</a>
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Pan Marcin Fotograf | Marcin Bąkowski
+
+</footer>
+
+</body>
+</html>
