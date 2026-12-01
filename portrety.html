@@ -1,69 +1,278 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Portrety | Pan Marcin Fotograf</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
 
-body{
+*{
     margin:0;
-    background:#050505;
-    color:#d9b46b;
-    font-family:Georgia, serif;
+    padding:0;
+    box-sizing:border-box;
 }
 
-h1{
-    text-align:center;
-    margin:40px 0;
+body{
+    background:#050505;
+    color:#d9b46b;
+    font-family:'Cormorant Garamond', serif;
 }
 
 .back{
     text-align:center;
-    margin:30px;
+    padding:30px;
 }
 
 .back a{
     color:#d9b46b;
     text-decoration:none;
+    font-size:24px;
+    letter-spacing:1px;
+}
+
+.back a:hover{
+    color:white;
+}
+
+h1{
+    text-align:center;
+    font-size:64px;
+    font-weight:300;
+    letter-spacing:3px;
+    margin-bottom:40px;
 }
 
 .gallery{
+
+    max-width:1600px;
+    margin:auto;
+
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
     gap:20px;
     padding:20px;
 }
 
 .gallery img{
+
     width:100%;
-    height:450px;
+    aspect-ratio:4/5;
+
     object-fit:cover;
+
+    cursor:pointer;
+
+    border:1px solid #8d6a28;
+
+    transition:0.3s;
+}
+
+.gallery img:hover{
+
+    transform:scale(1.02);
+
+    border-color:#d9b46b;
+}
+
+#lightbox{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.97);
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+#lightbox img{
+
+    max-width:90%;
+    max-height:90%;
+
+    object-fit:contain;
+}
+
+.close{
+
+    position:absolute;
+
+    top:20px;
+    right:35px;
+
+    font-size:60px;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.prev,
+.next{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:white;
+
+    font-size:70px;
+
+    padding:20px;
+
+    cursor:pointer;
+
+    user-select:none;
+}
+
+.prev{
+    left:20px;
+}
+
+.next{
+    right:20px;
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:42px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .prev,
+    .next{
+        font-size:45px;
+    }
+
 }
 
 </style>
 
 </head>
+
 <body>
 
 <div class="back">
-<a href="index.html">← Powrót do strony głównej</a>
+    <a href="index.html">← Powrót do strony głównej</a>
 </div>
 
 <h1>Portrety</h1>
 
 <div class="gallery">
 
-<img src="portrety/portret1.jpg">
-<img src="portrety/portret2.jpg">
-<img src="portrety/portret3.jpg">
-<img src="portrety/portret4.jpg">
-<img src="portrety/portret5.jpg">
-<img src="portrety/portret6.jpg">
+<img src="portrety/portret1.webp" onclick="openLightbox(0)">
+<img src="portrety/portret2.webp" onclick="openLightbox(1)">
+<img src="portrety/portret3.webp" onclick="openLightbox(2)">
+<img src="portrety/portret4.webp" onclick="openLightbox(3)">
+<img src="portrety/portret5.webp" onclick="openLightbox(4)">
+<img src="portrety/portret6.webp" onclick="openLightbox(5)">
 
 </div>
+
+<div id="lightbox">
+
+<span class="close" onclick="closeLightbox()">&times;</span>
+
+<span class="prev" onclick="changeImage(-1)">❮</span>
+
+<img id="lightbox-img">
+
+<span class="next" onclick="changeImage(1)">❯</span>
+
+</div>
+
+<script>
+
+const images = [
+    "portrety/portret1.webp",
+    "portrety/portret2.webp",
+    "portrety/portret3.webp",
+    "portrety/portret4.webp",
+    "portrety/portret5.webp",
+    "portrety/portret6.webp"
+];
+
+let currentIndex = 0;
+
+function openLightbox(index){
+
+    currentIndex = index;
+
+    document.getElementById('lightbox-img').src = images[index];
+
+    document.getElementById('lightbox').style.display = 'flex';
+}
+
+function closeLightbox(){
+
+    document.getElementById('lightbox').style.display = 'none';
+}
+
+function changeImage(step){
+
+    currentIndex += step;
+
+    if(currentIndex < 0){
+        currentIndex = images.length - 1;
+    }
+
+    if(currentIndex >= images.length){
+        currentIndex = 0;
+    }
+
+    document.getElementById('lightbox-img').src = images[currentIndex];
+}
+
+document.addEventListener('keydown', function(e){
+
+    if(document.getElementById('lightbox').style.display !== 'flex'){
+        return;
+    }
+
+    if(e.key === 'ArrowLeft'){
+        changeImage(-1);
+    }
+
+    if(e.key === 'ArrowRight'){
+        changeImage(1);
+    }
+
+    if(e.key === 'Escape'){
+        closeLightbox();
+    }
+
+});
+
+document.getElementById('lightbox').addEventListener('click', function(e){
+
+    if(e.target.id === 'lightbox'){
+        closeLightbox();
+    }
+
+});
+
+</script>
 
 </body>
 </html>
