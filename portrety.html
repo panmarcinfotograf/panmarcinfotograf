@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
 
 <meta charset="UTF-8">
@@ -37,6 +36,7 @@ body{
     text-decoration:none;
     font-size:24px;
     letter-spacing:1px;
+    transition:0.3s;
 }
 
 .back a:hover{
@@ -52,94 +52,63 @@ h1{
 }
 
 .gallery{
-
     max-width:1600px;
     margin:auto;
-
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-
     gap:20px;
     padding:20px;
 }
 
 .gallery img{
-
     width:100%;
     aspect-ratio:4/5;
-
     object-fit:cover;
-
     cursor:pointer;
-
     border:1px solid #8d6a28;
-
     transition:0.3s;
 }
 
 .gallery img:hover{
-
     transform:scale(1.02);
-
     border-color:#d9b46b;
 }
 
 #lightbox{
-
     display:none;
-
     position:fixed;
-
     inset:0;
-
     background:rgba(0,0,0,.97);
-
     justify-content:center;
     align-items:center;
-
     z-index:9999;
 }
 
 #lightbox img{
-
     max-width:90%;
     max-height:90%;
-
     object-fit:contain;
 }
 
 .close{
-
     position:absolute;
-
     top:20px;
     right:35px;
-
-    font-size:60px;
-
     color:white;
-
+    font-size:60px;
     cursor:pointer;
 }
 
 .prev,
 .next{
-
     position:absolute;
-
     top:50%;
-
     transform:translateY(-50%);
-
     color:white;
-
     font-size:70px;
-
-    padding:20px;
-
     cursor:pointer;
-
     user-select:none;
+    padding:20px;
 }
 
 .prev{
@@ -181,36 +150,36 @@ h1{
 
 <div class="gallery">
 
-<img src="portrety/portret1.webp" onclick="openLightbox(0)">
-<img src="portrety/portret2.webp" onclick="openLightbox(1)">
-<img src="portrety/portret3.webp" onclick="openLightbox(2)">
-<img src="portrety/portret4.webp" onclick="openLightbox(3)">
-<img src="portrety/portret5.webp" onclick="openLightbox(4)">
-<img src="portrety/portret6.webp" onclick="openLightbox(5)">
+    <img src="portrety/portret1.jpg" loading="lazy" onclick="openLightbox(0)">
+    <img src="portrety/portret2.jpg" loading="lazy" onclick="openLightbox(1)">
+    <img src="portrety/portret3.jpg" loading="lazy" onclick="openLightbox(2)">
+    <img src="portrety/portret4.jpg" loading="lazy" onclick="openLightbox(3)">
+    <img src="portrety/portret5.jpg" loading="lazy" onclick="openLightbox(4)">
+    <img src="portrety/portret6.jpg" loading="lazy" onclick="openLightbox(5)">
 
 </div>
 
 <div id="lightbox">
 
-<span class="close" onclick="closeLightbox()">&times;</span>
+    <span class="close" onclick="closeLightbox()">&times;</span>
 
-<span class="prev" onclick="changeImage(-1)">❮</span>
+    <span class="prev" onclick="changeImage(-1)">❮</span>
 
-<img id="lightbox-img">
+    <img id="lightbox-img" alt="Zdjęcie">
 
-<span class="next" onclick="changeImage(1)">❯</span>
+    <span class="next" onclick="changeImage(1)">❯</span>
 
 </div>
 
 <script>
 
 const images = [
-    "portrety/portret1.webp",
-    "portrety/portret2.webp",
-    "portrety/portret3.webp",
-    "portrety/portret4.webp",
-    "portrety/portret5.webp",
-    "portrety/portret6.webp"
+    "portrety/portret1.jpg",
+    "portrety/portret2.jpg",
+    "portrety/portret3.jpg",
+    "portrety/portret4.jpg",
+    "portrety/portret5.jpg",
+    "portrety/portret6.jpg"
 ];
 
 let currentIndex = 0;
@@ -220,7 +189,6 @@ function openLightbox(index){
     currentIndex = index;
 
     document.getElementById('lightbox-img').src = images[index];
-
     document.getElementById('lightbox').style.display = 'flex';
 }
 
