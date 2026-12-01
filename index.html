@@ -38,7 +38,7 @@ nav{
     position:fixed;
     top:0;
     width:100%;
-    background:rgba(0,0,0,0.95);
+    background:rgba(0,0,0,0.96);
     border-bottom:1px solid #8d6a28;
     z-index:1000;
 }
@@ -47,16 +47,16 @@ nav ul{
     list-style:none;
     display:flex;
     justify-content:center;
-    gap:45px;
+    gap:40px;
     padding:20px;
 }
 
 nav a{
     color:#d9b46b;
     text-decoration:none;
-    letter-spacing:4px;
+    letter-spacing:3px;
     font-size:18px;
-    font-weight:300;
+    transition:0.3s;
 }
 
 nav a:hover{
@@ -70,13 +70,12 @@ nav a:hover{
     justify-content:center;
     align-items:center;
     background:#000;
-    padding:100px 20px 50px;
-
+    padding:140px 20px 50px;
 }
 
 .logo img{
-    width:1000px;
-    max-width:90%;
+    width:1200px;
+    max-width:95%;
     display:block;
     margin:auto;
 }
@@ -86,15 +85,15 @@ nav a:hover{
 .section{
     max-width:1400px;
     margin:auto;
-    padding:50px 20px;
+    padding:90px 25px;
 }
 
 .section-title{
     text-align:center;
-    font-size:58px;
+    font-size:60px;
     font-weight:300;
-    letter-spacing:4px;
-    margin-bottom:60px;
+    letter-spacing:3px;
+    margin-bottom:50px;
 }
 
 /* O MNIE */
@@ -103,16 +102,16 @@ nav a:hover{
     max-width:900px;
     margin:auto;
     text-align:center;
-    font-size:30px;
-    line-height:1.8;
+    font-size:32px;
+    line-height:1.7;
 }
 
 /* PORTFOLIO */
 
 .categories{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:30px;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
 }
 
 .category{
@@ -121,23 +120,23 @@ nav a:hover{
 
 .category img{
     width:100%;
-    height:400px;
+    height:420px;
     object-fit:cover;
     border:1px solid #8d6a28;
-    transition:0.4s;
+    transition:.4s;
 }
 
 .category img:hover{
-    transform:scale(1.03);
+    transform:scale(1.02);
 }
 
 .category h3{
     color:#d9b46b;
     text-align:center;
-    margin-top:15px;
+    margin-top:18px;
     font-size:28px;
     font-weight:300;
-    letter-spacing:3px;
+    letter-spacing:2px;
 }
 
 /* KONTAKT */
@@ -161,8 +160,8 @@ nav a:hover{
 
 footer{
     text-align:center;
-    padding:40px;
-    border-top:1px solid #333;
+    padding:40px 20px;
+    border-top:1px solid #222;
     color:#777;
     font-size:18px;
 }
@@ -172,19 +171,49 @@ footer{
 @media(max-width:768px){
 
 nav ul{
-    gap:15px;
-    flex-wrap:wrap;
+    gap:12px;
+    padding:15px 10px;
+}
+
+nav a{
+    font-size:15px;
+    letter-spacing:1px;
+}
+
+.hero{
+    padding:110px 15px 35px;
 }
 
 .logo img{
-    width:320px;
+    width:100%;
+    max-width:550px;
+}
+
+.section{
+    padding:70px 20px;
 }
 
 .section-title{
-    font-size:36px;
+    font-size:42px;
+    margin-bottom:30px;
+    letter-spacing:2px;
 }
 
 .about{
+    font-size:24px;
+    line-height:1.6;
+}
+
+.categories{
+    grid-template-columns:1fr;
+    gap:25px;
+}
+
+.category img{
+    height:280px;
+}
+
+.category h3{
     font-size:22px;
 }
 
@@ -192,8 +221,9 @@ nav ul{
     font-size:20px;
 }
 
-.category img{
-    height:260px;
+footer{
+    font-size:14px;
+    padding:25px 15px;
 }
 
 }
@@ -205,13 +235,11 @@ nav ul{
 <body>
 
 <nav>
-
 <ul>
 <li><a href="#omnie">O MNIE</a></li>
 <li><a href="#portfolio">PORTFOLIO</a></li>
 <li><a href="#kontakt">KONTAKT</a></li>
 </ul>
-
 </nav>
 
 <section class="hero">
@@ -227,11 +255,9 @@ nav ul{
 <h2 class="section-title">O mnie</h2>
 
 <div class="about">
-
-Fotografuję ludzi, miejsca, emocje i historie.
-Każde zdjęcie jest próbą zatrzymania wyjątkowej chwili oraz pokazania świata
-w sposób, który przyciąga uwagę i pozostaje w pamięci.
-
+Fotografia to dla mnie sposób zatrzymywania chwil, emocji i miejsc, które warto zapamiętać.
+Najchętniej fotografuję ludzi, architekturę, wydarzenia oraz miejsca, skupiając się na świetle,
+kompozycji i niepowtarzalnym klimacie każdej fotografii.
 </div>
 
 </section>
@@ -293,9 +319,7 @@ panmarcinfotograf@gmail.com
 </section>
 
 <footer>
-
 © 2026 Pan Marcin Fotograf | Marcin Bąkowski
-
 </footer>
 
 </body>
