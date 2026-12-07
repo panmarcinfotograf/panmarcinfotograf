@@ -120,7 +120,7 @@ nav a:hover{
 
 .category img{
     width:100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio:4 / 5;
     object-fit:cover;
     border:1px solid #8d6a28;
     transition:.4s;
@@ -154,6 +154,56 @@ nav a:hover{
 
 .contact a:hover{
     color:white;
+}
+
+/* FORMULARZ */
+
+.contact-form{
+    max-width:700px;
+    margin:50px auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:16px 20px;
+    background:#0a0a0a;
+    border:1px solid #8d6a28;
+    color:#d9b46b;
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;
+    transition:0.3s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+    color:#977b44;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+    outline:none;
+    border-color:#d9b46b;
+}
+
+.contact-form button{
+    padding:18px;
+    background:#8d6a28;
+    border:none;
+    color:white;
+    cursor:pointer;
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;
+    letter-spacing:2px;
+    transition:0.3s;
+}
+
+.contact-form button:hover{
+    background:#d9b46b;
+    color:#000;
 }
 
 /* STOPKA */
@@ -212,7 +262,6 @@ nav a{
 
 .category img{
     width:100%;
-    height:auto;
     aspect-ratio:4 / 5;
     object-fit:cover;
 }
@@ -225,12 +274,21 @@ nav a{
     font-size:20px;
 }
 
+.contact-form input,
+.contact-form textarea{
+    font-size:18px;
+}
+
+.contact-form button{
+    font-size:18px;
+}
+
 footer{
     font-size:14px;
     padding:25px 15px;
 }
-
 }
+
 </style>
 
 </head>
@@ -292,10 +350,9 @@ kompozycji i niepowtarzalnym klimacie każdej fotografii.
 </a>
 
 <a href="zwierzaki.html" class="category">
-    <img src="zwierzaki.jpg" alt="Zwierzaki">
-    <h3>ZWIERZAKI</h3>
+<img src="zwierzaki.jpg" alt="Zwierzaki">
+<h3>ZWIERZAKI</h3>
 </a>
-    
 
 </div>
 
@@ -322,6 +379,35 @@ panmarcinfotograf@gmail.com
 @pan.marcin.fotograf
 </a>
 </p>
+
+<form class="contact-form"
+      action="https://formspree.io/f/XXXXXXXX"
+      method="POST">
+
+<input type="text"
+       name="name"
+       placeholder="Imię i nazwisko"
+       required>
+
+<input type="email"
+       name="email"
+       placeholder="Adres e-mail"
+       required>
+
+<input type="text"
+       name="subject"
+       placeholder="Temat wiadomości">
+
+<textarea name="message"
+          rows="6"
+          placeholder="Treść wiadomości"
+          required></textarea>
+
+<button type="submit">
+WYŚLIJ WIADOMOŚĆ
+</button>
+
+</form>
 
 </div>
 
